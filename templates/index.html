@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Password Strength Analyzer</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>🔒 Password Strength Analyzer</h1>
+
+        <p class="subtitle">
+            Check your password security in real time
+        </p>
+
+        <!-- Password Input -->
+
+        <div class="input-group">
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                autocomplete="off">
+
+            <button
+                id="toggleBtn"
+                type="button"
+                class="icon-btn">
+
+                👁
+
+            </button>
+
+        </div>
+
+        <!-- Buttons -->
+
+        <div class="button-group">
+
+            <button
+                id="generateBtn"
+                type="button">
+
+                🎲 Generate
+
+            </button>
+
+            <button
+                id="copyBtn"
+                type="button">
+
+                📋 Copy
+
+            </button>
+
+        </div>
+
+        <!-- Password Generator -->
+
+        <div class="generator-panel">
+
+            <h3>Password Generator</h3>
+
+            <div class="option">
+
+                <label>Password Length</label>
+
+                <input
+                    type="range"
+                    id="length"
+                    min="8"
+                    max="32"
+                    value="16">
+
+                <span id="lengthValue">16</span>
+
+            </div>
+
+            <div class="checkbox-group">
+
+                <label>
+
+                    <input
+                        type="checkbox"
+                        id="uppercase"
+                        checked>
+
+                    Uppercase
+
+                </label>
+
+                <label>
+
+                    <input
+                        type="checkbox"
+                        id="lowercase"
+                        checked>
+
+                    Lowercase
+
+                </label>
+
+                <label>
+
+                    <input
+                        type="checkbox"
+                        id="numbers"
+                        checked>
+
+                    Numbers
+
+                </label>
+
+                <label>
+
+                    <input
+                        type="checkbox"
+                        id="symbols"
+                        checked>
+
+                    Symbols
+
+                </label>
+
+            </div>
+
+        </div>
+
+        <!-- Progress Bar -->
+
+        <div class="progress-container">
+
+            <div
+                id="progressBar"
+                class="progress-bar">
+
+            </div>
+
+        </div>
+
+        <!-- Result -->
+
+        <div class="result-box">
+
+            <h2 id="strengthText">
+
+                Waiting for Password...
+
+            </h2>
+
+            <div class="info">
+
+                <p>
+
+                    <strong>Score :</strong>
+
+                    <span id="score">
+
+                        0 / 5
+
+                    </span>
+
+                </p>
+
+                <p>
+
+                    <strong>Entropy :</strong>
+
+                    <span id="entropy">
+
+                        0 bits
+
+                    </span>
+
+                </p>
+
+                <p>
+
+                    <strong>Estimated Crack Time :</strong>
+
+                    <span id="crackTime">
+
+                        -
+
+                    </span>
+
+                </p>
+
+            </div>
+
+            <div
+                id="commonWarning"
+                class="warning">
+
+            </div>
+<div
+    id="breachWarning"
+    class="warning">
+
+</div>
+            <h3>Suggestions</h3>
+
+            <ul id="suggestions">
+
+                <li>
+
+                    Enter a password to begin analysis.
+
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
